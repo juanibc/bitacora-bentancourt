@@ -1,0 +1,5 @@
+*.csv
+*.parquet
+*.xlsx
+__pycache__/
+.Rhistory
