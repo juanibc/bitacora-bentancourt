@@ -1,16 +1,16 @@
-# Bloque 8: Series de tiempo, tránsito y aire (clases 9 a 13)
+# Tránsito y calidad del aire (clases 10 a 13)
 
-**Qué intenté.** Trabajar con datos abiertos de la Intendencia de Montevideo:
-ozono y PM2.5 medidos cada 10 minutos, unidos con datos de tránsito. Una serie
-de tiempo es una columna cuyo índice es el tiempo, con un paso fijo.
+Qué intenté: Trabajar con datos de tránsito, NO2 y PM2.5 medidos por hora en
+tres estaciones de Montevideo, en junio de 2024. Crear variables nuevas (hora
+pico, franja horaria, tipo de día) y armar modelos para explicar el NO2.
 
-**Qué falló.** Si faltan mediciones, la serie tiene huecos que no se ven: las
-filas simplemente no están. Hay que completar la grilla temporal (`resample`)
-para que esos huecos aparezcan como faltantes. Además, el nombre de la
-estación venía con los acentos rotos por la codificación del archivo, y había
-que limpiarlo antes de filtrar.
+Qué falló: La hora pico de la consigna (7 a 9 y 17 a 19) no coincidía con
+los datos, el tránsito sube a las 8 y se mantiene alto hasta las 17. También
+vi que una variable calculada hereda los faltantes de la original, como el
+logaritmo del PM2.5, y que en una estación no se medía el NO2. En un gráfico
+la tarde formaba dos grupos que no entendía, eran días de semana y fin de
+semana.
 
-**Qué decidí.** Antes de analizar una serie, revisar el paso entre mediciones
-y completar la grilla. Entendí la autocorrelación con `shift`: es correr la
-serie un paso hacia atrás y correlacionarla consigo misma. Si la correlación
-es alta, el valor de ahora se parece al de un rato antes.
+Qué decidí: Mirar los datos antes de definir una variable. Revisar los
+faltantes de cada estación antes de comparar. Y no confiar en que el R² suba
+un poco al agregar una variable, ya que casi siempre sube.
