@@ -1,40 +1,33 @@
-# Unir dos tablas y verificar el resultado
+# Unir dos tablas y revisar el resultado
 
-Una unión puede perder correspondencias sin dar error (ver
-`errores/clave_no_une.md`). Por eso, después de unir, hay que contar.
+Una unión puede dejar registros sin pareja sin dar ningún error (ver el error de la clave que no une). Por eso después de unir hay que contar.
 
-## Python
+En Python:
 
-```python
-import pandas as pd
+    import pandas as pd
 
-encuesta = pd.DataFrame({"id": ["P01", "P02", "P03"], "edad": [20, 21, 22]})
-juego = pd.DataFrame({"id": ["P01", "P03"], "seguridad": [4, 5]})
+    encuesta = pd.DataFrame({"id": ["P01", "P02", "P03"], "edad": [20, 21, 22]})
+    juego = pd.DataFrame({"id": ["P01", "P03"], "seguridad": [4, 5]})
 
-base = encuesta.merge(juego, on="id", how="left", indicator=True)
-print(base["_merge"].value_counts())
-# both: 2 (están en las dos tablas)
-# left_only: 1 (está en la encuesta, no en el juego)
-```
+    base = encuesta.merge(juego, on="id", how="left", indicator=True)
+    print(base["_merge"].value_counts())
 
-## R
+indicator=True agrega una columna que dice si cada fila estaba en las dos tablas (both) o solo en la de la izquierda (left_only). Acá da 2 y 1.
 
-```r
-library(dplyr)
+En R:
 
-encuesta <- tibble(id = c("P01", "P02", "P03"), edad = c(20, 21, 22))
-juego <- tibble(id = c("P01", "P03"), seguridad = c(4, 5))
+    library(dplyr)
 
-base <- left_join(encuesta, juego, by = "id")
-sum(!is.na(base$seguridad))              # 2 con las dos fuentes
-sum(is.na(base$seguridad))               # 1 sin correspondencia
-nrow(anti_join(juego, encuesta, by = "id"))  # 0 del juego sin encuesta
-```
+    encuesta <- tibble(id = c("P01", "P02", "P03"), edad = c(20, 21, 22))
+    juego <- tibble(id = c("P01", "P03"), seguridad = c(4, 5))
 
-## Qué revisar
+    base <- left_join(encuesta, juego, by = "id")
+    sum(!is.na(base$seguridad))                  # 2 con las dos tablas
+    sum(is.na(base$seguridad))                   # 1 sin pareja
+    nrow(anti_join(juego, encuesta, by = "id"))  # 0 del juego sin encuesta
 
-1. Que la cantidad de filas sea la esperada: si aumenta, hay claves
-   repetidas.
-2. Cuántas filas quedaron sin correspondencia, y si tiene sentido.
-3. Que un NA de la unión no se interprete como un valor: significa "no está
-   en la otra tabla".
+Qué revisar:
+
+1. Que salgan las filas que esperaba. Si son más, la clave se repite en la otra tabla.
+2. Cuántas filas quedaron sin pareja y si tiene sentido.
+3. Que un vacío que viene de la unión quiere decir "no está en la otra tabla", no es un valor.

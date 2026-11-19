@@ -1,30 +1,20 @@
-# R contra Python: lo que hago en Python no siempre vale en R
+# R contra Python
 
-**Cómo se manifiesta.** Estoy acostumbrado a Python y, al pasar a R, escribía
-cosas que en Python están bien y en R dan otro resultado o un error. Lo peor
-es cuando no da error: el código corre, pero hace otra cosa.
+Estoy acostumbrado a Python y cuando pasaba a R escribía cosas que en Python están bien y en R dan otro resultado o un error. Lo peor es cuando no da error y el código corre igual, pero hace otra cosa. Me di cuenta comparando los mismos ejercicios en los dos lenguajes, estudiando para el parcial.
 
-**Cómo lo detecté.** Comparando los mismos ejercicios resueltos en los dos
-lenguajes, al estudiar para el parcial.
+Las diferencias que más me hicieron equivocar:
 
-| | Python | R |
-|---|---|---|
-| Primer elemento | `x[0]` | `x[1]` |
-| Asignar | `x = 5` | `x <- 5` |
-| Valor faltante | `NaN` o `None` | `NA` |
-| Carpeta actual | `Path.cwd()` | `getwd()` |
-| Leer un CSV | `pd.read_csv("a.csv")` | `read_csv("a.csv")` |
-| Encadenar pasos | `df.query(...).groupby(...)` | `df \|> filter(...) \|> group_by(...)` |
-| Bloques | indentación | llaves `{ }` |
+- El primer elemento: en Python es x[0], en R es x[1].
+- Asignar: en Python x = 5, en R x <- 5 (aunque R también acepta =).
+- El faltante: en Python NaN o None, en R NA.
+- La carpeta actual: en Python Path.cwd(), en R getwd().
+- Leer un CSV: en Python pd.read_csv("a.csv"), en R read_csv("a.csv").
+- Los bloques: en Python se marcan con la sangría, en R con llaves.
 
-**El que más me costó: el índice.** En Python `x[0]` es el primer elemento.
-En R, `x[0]` no da error: devuelve un vector vacío.
+La que más me costó fue la del índice. En R, x[0] no da error, devuelve un vector vacío:
 
-```r
-x <- c(10, 20, 30)
-x[0]   # numeric(0): vacío, sin error
-x[1]   # 10
-```
+    x <- c(10, 20, 30)
+    x[0]   # numeric(0), vacío y sin error
+    x[1]   # 10
 
-**Qué aprendí.** Cuando cambio de lenguaje, revisar el resultado con un caso
-chico donde sé qué tiene que dar, en lugar de confiar en que "corrió".
+Qué aprendí: cuando cambio de lenguaje, probar con un caso chico donde ya sé qué tiene que dar, en vez de confiar en que corrió.

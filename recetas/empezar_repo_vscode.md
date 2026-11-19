@@ -1,38 +1,21 @@
-# Empezar un repositorio y trabajar con él desde VS Code
+# Empezar un repositorio y trabajar desde VS Code
 
-## 1. Crear el repositorio
+1. Crear el repositorio en github.com, con New repository. Ponerle nombre y elegir si es privado.
 
-En github.com: **New repository**, ponerle nombre (por ejemplo
-`bitacora-bentancourt`) y elegir si es privado.
+2. Clonarlo: en VS Code, Ctrl + Shift + P, buscar Git: Clone, pegar la dirección del repositorio y elegir la carpeta. La primera vez pide permiso para conectarse con GitHub.
 
-## 2. Clonarlo en la computadora
+3. Configurar el mail solo para este repositorio. En una terminal, parado en la carpeta del repositorio:
 
-En VS Code: `Ctrl + Shift + P` → **Git: Clone** → pegar la dirección del
-repositorio → elegir la carpeta donde guardarlo. La primera vez, VS Code pide
-permiso para conectarse con GitHub.
+        git config user.name "Juan Bentancourt"
+        git config user.email "mi-mail-de-la-facultad"
 
-## 3. Configurar el mail solo para este repositorio
+   Sin --global, vale solo para este repositorio. Para ver si quedó bien: git config user.email
 
-En una terminal, dentro de la carpeta del repositorio:
+4. Guardar y subir los cambios:
 
-```bash
-git config user.name "Juan Bentancourt"
-git config user.email "mi-mail-de-la-facultad"
-```
+        git status
+        git add .
+        git commit -m "agrega entrada"
+        git push
 
-Sin `--global`, el cambio vale solo para este repositorio. Para verificar:
-
-```bash
-git config user.email
-```
-
-## 4. Guardar y subir cambios
-
-```bash
-git status                      # qué cambió
-git add .                       # preparar los cambios
-git commit -m "agrega entrada"  # guardarlos en el historial
-git push                        # subirlos a GitHub
-```
-
-Antes de subir, `git log -1` muestra el último commit con su autor y fecha.
+   status muestra qué cambió, add prepara los cambios, commit los guarda en el historial y push los sube a GitHub. Antes de subir, git log -1 muestra el último commit con su autor.

@@ -1,26 +1,16 @@
 # Una clave escrita distinto no une, y no da error
 
-**Cómo se manifiesta.** Al unir dos tablas por una clave de texto (un nombre,
-un código o un correo), un registro que está en las dos tablas queda sin
-correspondencia. La unión no da ningún error: simplemente deja faltantes en
-las columnas de la otra tabla.
+Al unir dos tablas por una clave de texto, como un nombre, un código o un correo, un registro que está en las dos tablas puede quedar sin pareja. La unión no da ningún error, simplemente deja vacías las columnas de la otra tabla.
 
-**Por qué pasa.** Para la computadora, `Ana@correo.com` y `ana@correo.com` son
-textos distintos. Lo mismo con un espacio al final.
+Pasa porque para la computadora "Ana@correo.com" y "ana@correo.com" son textos distintos. Lo mismo con un espacio al final.
 
-```python
-import pandas as pd
+    import pandas as pd
 
-a = pd.DataFrame({"clave": ["Ana@correo.com", "beto@correo.com"], "edad": [20, 21]})
-b = pd.DataFrame({"clave": ["ana@correo.com", "beto@correo.com "], "nota": [8, 9]})
+    a = pd.DataFrame({"clave": ["Ana@correo.com", "beto@correo.com"], "edad": [20, 21]})
+    b = pd.DataFrame({"clave": ["ana@correo.com", "beto@correo.com "], "nota": [8, 9]})
 
-print(a.merge(b, on="clave", how="left"))  # nota queda NaN en las dos filas
-```
+    print(a.merge(b, on="clave", how="left"))  # la nota queda vacía en las dos filas
 
-**Cómo lo detecté.** Contando, después de la unión, cuántas filas tenían
-datos de las dos tablas y comparándolo con lo esperado.
+Lo detecté contando, después de unir, cuántas filas tenían datos de las dos tablas, y comparándolo con lo que esperaba.
 
-**Qué aprendí.** Antes de unir, normalizar la clave: pasar a minúsculas y
-sacar espacios (ver `funciones/normalizar_clave.py`). Y después de unir,
-contar siempre cuántas filas quedaron con y sin correspondencia (ver
-`recetas/unir_y_verificar.md`).
+Qué aprendí: antes de unir, pasar la clave a minúsculas y sacarle los espacios (es lo que hace la función normalizar_clave). Y después de unir, contar siempre cuántas filas quedaron con y sin pareja (está en la receta unir_y_verificar).
